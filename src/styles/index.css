@@ -1,0 +1,127 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  scroll-behavior: smooth;
+}
+
+html {
+  scroll-padding-top: 80px;
+}
+
+/* ---------- Theme variables ---------- */
+:root,
+html.dark {
+  --color-bg: #0F172A;
+  --color-bg-rgb: 15, 23, 42;
+  --color-card: #1E293B;
+  --color-text: #FFFFFF;
+  --color-muted: #94A3B8;
+  --color-border: rgba(255, 255, 255, 0.1);
+  --color-navbar: rgba(15, 23, 42, 0.75);
+}
+
+html.light {
+  --color-bg: #F8FAFC;
+  --color-bg-rgb: 248, 250, 252;
+  --color-card: #FFFFFF;
+  --color-text: #0F172A;
+  --color-muted: #64748B;
+  --color-border: rgba(15, 23, 42, 0.08);
+  --color-navbar: rgba(248, 250, 252, 0.75);
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  @apply font-sans transition-colors duration-300;
+  overflow-x: hidden;
+}
+
+/* ---------- Scrollbar ---------- */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #2563EB, #38BDF8);
+  border-radius: 999px;
+}
+
+/* ---------- Selection ---------- */
+::selection {
+  background: #2563EB;
+  color: #fff;
+}
+
+/* ---------- Focus visibility (a11y) ---------- */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #38BDF8;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ---------- Reusable component classes ---------- */
+@layer components {
+  .section {
+    @apply relative w-full px-6 sm:px-10 lg:px-24 py-20 md:py-28;
+  }
+
+  .section-title {
+    @apply font-display text-3xl md:text-4xl font-bold mb-3 tracking-tight;
+  }
+
+  .section-subtitle {
+    color: var(--color-muted);
+    @apply max-w-xl mx-auto text-center mb-14;
+  }
+
+  .glass {
+    background-color: rgba(var(--color-bg-rgb), 0.6);
+    border: 1px solid var(--color-border);
+    @apply backdrop-blur-md;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-6 py-3 rounded-full font-medium
+    bg-gradient-to-r from-primary to-secondary text-white shadow-glow-sm
+    transition-transform duration-300 hover:scale-105 active:scale-95;
+  }
+
+  .btn-outline {
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
+    @apply inline-flex items-center gap-2 px-6 py-3 rounded-full font-medium
+    hover:border-secondary hover:text-secondary
+    transition-all duration-300 hover:scale-105 active:scale-95;
+  }
+
+  .card {
+    background-color: var(--color-card);
+    border: 1px solid var(--color-border);
+    @apply rounded-2xl shadow-card;
+  }
+}
+
+/* ---------- Custom cursor (desktop only, added via JS toggle) ---------- */
+.custom-cursor-active {
+  cursor: none;
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
